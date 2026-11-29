@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test tests/dashboard-metrics.test.ts"
+    "test": "node --experimental-strip-types --test tests/dashboard-metrics.test.ts tests/metadata.test.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",
