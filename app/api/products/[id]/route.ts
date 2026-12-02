@@ -4,8 +4,8 @@ import {
     deleteProduct,
     getProductById,
     updateProduct,
-    type ProductInput,
 } from "@/app/lib/products";
+import { validateProductInput } from "@/app/lib/product-validation";
 
 interface RouteContext {
     params: Promise<{ id: string }>;
@@ -90,62 +90,16 @@ export async function PUT(
             );
         }
 
-        const data = body as Record<string, unknown>;
+        const productData = validateProductInput(
+            body as Record<string, unknown>
+        );
 
-        const name =
-            typeof data.name === "string" ? data.name.trim() : "";
-
-        const description =
-            typeof data.description === "string"
-                ? data.description.trim() || null
-                : null;
-
-        const price =
-            typeof data.price === "string" ||
-                typeof data.price === "number"
-                ? String(data.price).trim()
-                : "";
-
-        const quantity = data.quantity;
-
-        const supplierId =
-            typeof data.supplierId === "string" &&
-                data.supplierId.trim() !== ""
-                ? data.supplierId.trim()
-                : null;
-
-        const validPrice =
-            /^\d+(\.\d{1,2})?$/.test(price) &&
-            Number(price) <= 99999999.99;
-
-        if (
-            !name ||
-            name.length > 150 ||
-            !validPrice ||
-            typeof quantity !== "number" ||
-            !Number.isSafeInteger(quantity) ||
-            quantity < 0 ||
-            quantity > 2147483647 ||
-            (data.description !== undefined &&
-                data.description !== null &&
-                typeof data.description !== "string") ||
-            (data.supplierId !== undefined &&
-                data.supplierId !== null &&
-                typeof data.supplierId !== "string")
-        ) {
+        if (!productData) {
             return NextResponse.json(
                 { error: "Please provide valid product data." },
                 { status: 400 }
             );
         }
-
-        const productData: ProductInput = {
-            name,
-            description,
-            price,
-            quantity,
-            supplierId,
-        };
 
         const product = await updateProduct(
             id,
