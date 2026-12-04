@@ -1,7 +1,10 @@
-
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import MetricCard from '@/app/components/dashboard/MetricCard';
+import PageContainer from '@/app/components/shared/PageContainer';
+import PageHeading from '@/app/components/shared/PageHeading';
+import SiteFooter from '@/app/components/shared/SiteFooter';
+import SiteHeader from '@/app/components/shared/SiteHeader';
 import { getCurrentUser, deleteSession } from '@/app/lib/auth';
 import { getDashboardMetrics } from '@/app/lib/dashboard';
 import {
@@ -30,84 +33,57 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen bg-[#F7F8FA] text-[#344054]">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <Link
-              href="#overview"
-              className="text-xl font-bold tracking-tight text-[#16324F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800"
-            >
-              Small Business Manager
-            </Link>
-            <p className="mt-1 text-sm text-slate-600">Business overview</p>
-          </div>
+      <SiteHeader subtitle="Business overview" brandHref="#overview">
+        <nav aria-label="Dashboard sections" className="flex flex-wrap gap-4">
+          <a
+            className="text-sm font-semibold text-[#16324F] underline decoration-teal-700 decoration-2 underline-offset-4"
+            href="#overview"
+            aria-current="page"
+          >
+            Overview
+          </a>
+          <Link
+            className="text-sm font-medium text-slate-700 hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800"
+            href="/products"
+          >
+            Products
+          </Link>
+          <a
+            className="text-sm font-medium text-slate-700 hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800"
+            href="#inventory"
+          >
+            Inventory
+          </a>
+          <a
+            className="text-sm font-medium text-slate-700 hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800"
+            href="#suppliers"
+          >
+            Suppliers
+          </a>
+        </nav>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <nav
-              aria-label="Dashboard sections"
-              className="flex flex-wrap gap-4"
-            >
-              <a
-                className="text-sm font-semibold text-[#16324F] underline decoration-teal-700 decoration-2 underline-offset-4"
-                href="#overview"
-                aria-current="page"
-              >
-                Overview
-              </a>
-              <Link
-                className="text-sm font-medium text-slate-700 hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800"
-                href="/products"
-              >
-                Products
-              </Link>
-              <a
-                className="text-sm font-medium text-slate-700 hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800"
-                href="#inventory"
-              >
-                Inventory
-              </a>
-              <a
-                className="text-sm font-medium text-slate-700 hover:text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800"
-                href="#suppliers"
-              >
-                Suppliers
-              </a>
-            </nav>
+        <span
+          className="hidden h-6 border-l border-slate-200 sm:block"
+          aria-hidden="true"
+        />
+        <span className="text-sm text-slate-700">{user.name}</span>
+        <form action={handleSignOut}>
+          <button
+            className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-[#16324F] hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800"
+            type="submit"
+          >
+            Sign out
+          </button>
+        </form>
+      </SiteHeader>
 
-            <span
-              className="hidden h-6 border-l border-slate-200 sm:block"
-              aria-hidden="true"
-            />
-            <span className="text-sm text-slate-700">{user.name}</span>
-            <form action={handleSignOut}>
-              <button
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-[#16324F] hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800"
-                type="submit"
-              >
-                Sign out
-              </button>
-            </form>
-          </div>
-        </div>
-      </header>
-
-      <main
-        id="overview"
-        className="mx-auto w-full max-w-7xl px-5 py-9 sm:px-8 sm:py-12"
-      >
+      <PageContainer id="overview">
         <div className="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-teal-800">
-              Your workspace
-            </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#16324F] sm:text-4xl">
-              Welcome back, {user.name}
-            </h1>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
-              A current snapshot of the products, stock, and suppliers saved to
-              your account.
-            </p>
-          </div>
+          <PageHeading
+            eyebrow="Your workspace"
+            title={`Welcome back, ${user.name}`}
+            description="A current snapshot of the products, stock, and suppliers saved to your account."
+          />
           <p className="text-sm text-slate-500">
             Metrics refresh when you load this page.
           </p>
@@ -244,13 +220,9 @@ export default async function Home() {
             </p>
           </section>
         </div>
-      </main>
+      </PageContainer>
 
-      <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-5 py-5 text-sm text-slate-500 sm:px-8">
-          Small Business Manager · Private metrics for {user.name}
-        </div>
-      </footer>
+      <SiteFooter userName={user.name} description="Private metrics" />
     </div>
   );
 }
