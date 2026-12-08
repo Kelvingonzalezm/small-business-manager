@@ -119,7 +119,7 @@ export default function RegisterPage() {
                     </div>
 
                     {error && (
-                        <p role="alert" className="text-sm text-red-600">
+                        <p role="alert" className="text-sm text-red-900">
                             {error}
                         </p>
                     )}
