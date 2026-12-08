@@ -84,7 +84,7 @@ export default async function Home() {
             title={`Welcome back, ${user.name}`}
             description="A current snapshot of the products, stock, and suppliers saved to your account."
           />
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-600">
             Metrics refresh when you load this page.
           </p>
         </div>
