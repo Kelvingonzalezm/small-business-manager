@@ -72,7 +72,7 @@ export default async function ProductDetailPage({
 
                     <div className="mt-8 space-y-6">
                         <section>
-                            <h2 className="text-sm font-semibold text-slate-500">
+                            <h2 className="text-sm font-semibold text-slate-700">
                                 Description
                             </h2>
                             <p className="mt-2 text-base text-slate-700">
@@ -82,7 +82,7 @@ export default async function ProductDetailPage({
 
                         <div className="grid gap-6 border-t border-slate-200 pt-6 sm:grid-cols-2">
                             <section>
-                                <h2 className="text-sm font-semibold text-slate-500">
+                                <h2 className="text-sm font-semibold text-slate-700">
                                     Price
                                 </h2>
                                 <p className="mt-2 text-2xl font-semibold text-[#16324F]">
@@ -91,7 +91,7 @@ export default async function ProductDetailPage({
                             </section>
 
                             <section>
-                                <h2 className="text-sm font-semibold text-slate-500">
+                                <h2 className="text-sm font-semibold text-slate-700">
                                     Quantity
                                 </h2>
                                 <p className="mt-2 text-2xl font-semibold text-[#16324F]">
@@ -113,7 +113,7 @@ export default async function ProductDetailPage({
             </main>
 
             <footer className="border-t border-slate-200 bg-white">
-                <div className="mx-auto max-w-7xl px-5 py-5 text-sm text-slate-500 sm:px-8">
+                <div className="mx-auto max-w-7xl px-5 py-5 text-sm text-slate-700 sm:px-8">
                     Small Business Manager · Private product details for {user.name}
                 </div>
             </footer>

@@ -254,7 +254,7 @@ export default function SuppliersManager() {
                         <p className="font-semibold text-slate-700">
                             No suppliers yet
                         </p>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <p className="mt-1 text-sm text-slate-700">
                             Add your first supplier using the form above.
                         </p>
                     </div>
@@ -292,7 +292,7 @@ export default function SuppliersManager() {
                                     <button
                                         type="button"
                                         onClick={() => handleDelete(supplier.id)}
-                                        className="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
+                                        className="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-900 hover:bg-red-50"
                                     >
                                         Delete
                                     </button>

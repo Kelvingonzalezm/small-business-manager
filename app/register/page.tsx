@@ -113,13 +113,13 @@ export default function RegisterPage() {
                             autoComplete="new-password"
                             className="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-200"
                         />
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-gray-700">
                             Use between 8 and 72 characters.
                         </p>
                     </div>
 
                     {error && (
-                        <p role="alert" className="text-sm text-red-600">
+                        <p role="alert" className="text-sm text-red-900">
                             {error}
                         </p>
                     )}
@@ -133,7 +133,7 @@ export default function RegisterPage() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="w-full rounded-md bg-blue-800 px-4 py-2 font-medium text-white hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {loading ? "Creating Account..." : "Register"}
                     </button>
@@ -143,7 +143,7 @@ export default function RegisterPage() {
                     Already have an account?{" "}
                     <a
                         href="/login"
-                        className="font-medium text-blue-600 hover:underline"
+                        className="font-medium text-blue-800 hover:underline"
                     >
                         Sign in
                     </a>

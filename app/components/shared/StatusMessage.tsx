@@ -8,7 +8,7 @@ export default function StatusMessage({
   variant = 'error',
 }: StatusMessageProps) {
   const styles = {
-    error: 'bg-red-50 text-red-700',
+    error: 'bg-red-50 text-red-900',
     info: 'bg-blue-50 text-blue-700',
     success: 'bg-green-50 text-green-700',
   };

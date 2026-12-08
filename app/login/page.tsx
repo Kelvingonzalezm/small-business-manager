@@ -93,7 +93,7 @@ export default function LoginPage() {
                     </div>
 
                     {error && (
-                        <p role="alert" className="text-sm text-red-600">
+                        <p role="alert" className="text-sm text-red-900">
                             {error}
                         </p>
                     )}
@@ -101,7 +101,7 @@ export default function LoginPage() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full rounded-md bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="w-full rounded-md bg-blue-800 px-4 py-2 font-medium text-white hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {loading ? "Signing In..." : "Sign In"}
                     </button>
@@ -111,7 +111,7 @@ export default function LoginPage() {
                     Don&apos;t have an account?{" "}
                     <a
                         href="/register"
-                        className="font-medium text-blue-600 hover:underline"
+                        className="font-medium text-blue-800 hover:underline"
                     >
                         Register
                     </a>
