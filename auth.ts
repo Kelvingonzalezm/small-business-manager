@@ -1,9 +1,15 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { compare } from "bcryptjs";
-import { sql } from "@/app/lib/db";
+import { compare, hash } from "bcryptjs";
+import {
+  clearLoginAttempts,
+  registerLoginAttempt,
+  sql,
+} from "@/app/lib/db";
 import type { JWT } from "next-auth/jwt";
 import type { Session } from "next-auth";
+
+const DUMMY_PASSWORD_HASH = hash("nonexistent-account-password", 12);
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   secret: process.env.AUTH_SECRET,
@@ -22,13 +28,26 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       authorize: async (credentials) => {
         if (
           typeof credentials?.email !== "string" ||
-          typeof credentials?.password !== "string"
+          typeof credentials?.password !== "string" ||
+          credentials.password.length === 0 ||
+          credentials.password.length > 72
         ) {
           return null;
         }
 
         const email = credentials.email.trim().toLowerCase();
+        if (
+          email.length > 254 ||
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+        ) {
+          return null;
+        }
+
         const password = credentials.password;
+        if (!(await registerLoginAttempt(email))) {
+          return null;
+        }
+
         const users = await sql<{
           id: string;
           name: string;
@@ -41,21 +60,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           LIMIT 1
         `;
 
-        if (users.length === 0) {
+        const user = users[0];
+        const passwordHash = user?.password_hash ?? (await DUMMY_PASSWORD_HASH);
+        const passwordMatches = await compare(password, passwordHash);
+
+        if (!user || !passwordMatches) {
           return null;
         }
 
-        const user = users[0] as {
-          id: string;
-          name: string;
-          email: string;
-          password_hash: string;
-        };
-        const passwordMatches = await compare(password, user.password_hash);
-
-        if (!passwordMatches) {
-          return null;
-        }
+        await clearLoginAttempts(email);
 
         return {
           id: user.id,

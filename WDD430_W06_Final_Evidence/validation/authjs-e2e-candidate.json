@@ -1,0 +1,19 @@
+{
+  "source": "Local Auth.js candidate against isolated Docker PostgreSQL.",
+  "productionDatabaseUsed": false,
+  "environment": "production",
+  "results": {
+    "anonymousProtection": "PASS",
+    "invalidCredentialsAndEnumeration": "PASS",
+    "rateLimitBlockedSixth": "PASS",
+    "cookieAttributes": "PASS",
+    "sessionCookieAndExpiry": "PASS",
+    "dashboard": "PASS",
+    "productsCrud": "PASS",
+    "suppliersCrud": "PASS",
+    "crossUserReadUpdateDelete": "PASS",
+    "logoutAndPostLogoutProtection": "PASS",
+    "expiredBrowserCookieProtection": "PASS",
+    "expiredJwtProtection": "PASS"
+  }
+}
