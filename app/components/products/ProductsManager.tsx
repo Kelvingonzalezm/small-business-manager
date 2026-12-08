@@ -290,7 +290,7 @@ export default function ProductsManager() {
                         <p className="font-semibold text-slate-700">
                             No products yet
                         </p>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <p className="mt-1 text-sm text-slate-700">
                             Add your first product using the form above.
                         </p>
                     </div>
