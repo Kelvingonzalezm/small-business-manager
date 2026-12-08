@@ -2,8 +2,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
+    const router = useRouter();
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -34,10 +36,11 @@ export default function RegisterPage() {
                 return;
             }
 
-            setSuccess("Your account was created successfully. You are now signed in.");
+            setSuccess("Your account was created successfully.");
             setName("");
             setEmail("");
             setPassword("");
+            router.push("/login");
         } catch {
             setError("Something went wrong. Please try again.");
         } finally {

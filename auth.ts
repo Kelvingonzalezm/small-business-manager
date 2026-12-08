@@ -2,8 +2,16 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { compare } from "bcryptjs";
 import { sql } from "@/app/lib/db";
+import type { JWT } from "next-auth/jwt";
+import type { Session } from "next-auth";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  secret: process.env.AUTH_SECRET,
+  trustHost: true,
+  pages: {
+    signIn: "/login",
+    error: "/login",
+  },
   providers: [
     Credentials({
       name: "Email and password",
@@ -21,7 +29,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         const email = credentials.email.trim().toLowerCase();
         const password = credentials.password;
-        const users = await sql`
+        const users = await sql<{
+          id: string;
+          name: string;
+          email: string;
+          password_hash: string;
+        }>`
           SELECT id, name, email, password_hash
           FROM users
           WHERE LOWER(email) = ${email}
@@ -54,15 +67,32 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   session: {
     strategy: "jwt",
+    maxAge: 7 * 24 * 60 * 60,
+    updateAge: 24 * 60 * 60,
+  },
+  cookies: {
+    sessionToken: {
+      name:
+        process.env.NODE_ENV === "production"
+          ? "__Secure-authjs.session-token"
+          : "authjs.session-token",
+      options: {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        secure: process.env.NODE_ENV === "production",
+        maxAge: 7 * 24 * 60 * 60,
+      },
+    },
   },
   callbacks: {
-    jwt({ token, user }) {
+    jwt({ token, user }): JWT {
       if (user) {
         token.id = user.id;
       }
       return token;
     },
-    session({ session, token }) {
+    session({ session, token }): Session {
       if (session.user) {
         session.user.id = String(token.id);
       }

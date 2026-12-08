@@ -1,7 +1,7 @@
 
 import { NextResponse } from "next/server";
 import { sql } from "@/app/lib/db";
-import { createSession, hashPassword } from "@/app/lib/auth";
+import { hash } from "bcryptjs";
 
 export async function POST(request: Request) {
     try {
@@ -82,7 +82,7 @@ export async function POST(request: Request) {
             );
         }
 
-        const passwordHash = await hashPassword(password);
+        const passwordHash = await hash(password, 12);
 
         const newUsers = await sql`
             INSERT INTO users (name, email, password_hash)
@@ -95,8 +95,6 @@ export async function POST(request: Request) {
             name: string;
             email: string;
         };
-
-        await createSession(newUser.id);
 
         return NextResponse.json(
             {

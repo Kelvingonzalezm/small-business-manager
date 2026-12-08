@@ -2,25 +2,27 @@
 
 ## Status
 
-This branch adds an isolated Auth.js v5 Credentials endpoint for evaluation. It does not replace the application's current authentication implementation.
+This branch provides a functional isolated Auth.js v5 candidate. It does not replace the application's current production authentication implementation.
 
 ## Implemented
 
 - Auth.js v5 beta package.
-- PostgreSQL user lookup through `@neondatabase/serverless`.
+- PostgreSQL user lookup through the `pg` driver and Neon-compatible `DATABASE_URL`.
 - Existing bcrypt password verification with `bcryptjs`.
 - JWT session strategy.
-- Isolated route: `/api/authjs/[...nextauth]`.
+- Standard route: `/api/auth/[...nextauth]`.
+- Auth.js login server action.
+- Auth.js registration API integration.
+- Auth.js logout server action.
+- Auth.js protection on Dashboard, Products, Suppliers, Product Details, product APIs, and supplier APIs.
 - User ID included in the JWT and session callbacks.
+- Explicit seven-day session and secure cookie options.
 
 ## Not Implemented
 
-- Login UI integration.
-- Logout UI integration.
-- Protected-route migration.
-- Existing custom session migration.
-- Product or supplier API authorization migration.
-- Test-database registration and CRUD verification.
+- Production UI deployment.
+- Existing custom session migration in production.
+- Database adapter-backed sessions.
 - Production deployment.
 
 ## Existing-User Compatibility
@@ -44,4 +46,12 @@ Existing `sbm_session` cookies and rows in the `sessions` table are not valid Au
 - `npx tsc --noEmit`: PASS
 - `npm run lint`: PASS
 - `npm run build`: PASS with placeholder build environment
-- Runtime test database login: NOT VERIFIED
+- Runtime test database registration: PASS
+- Runtime test database login: PASS
+- Invalid credentials: PASS
+- Logout: PASS
+- Protected routes: PASS
+- Product create/read/update/delete: PASS
+- Supplier create/read/update/delete: PASS
+- Cross-user product read/update/delete isolation: PASS
+- Cross-user supplier read/update/delete isolation: PASS

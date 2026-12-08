@@ -5,7 +5,7 @@ import PageContainer from '@/app/components/shared/PageContainer';
 import PageHeading from '@/app/components/shared/PageHeading';
 import SiteFooter from '@/app/components/shared/SiteFooter';
 import SiteHeader from '@/app/components/shared/SiteHeader';
-import { getCurrentUser, deleteSession } from '@/app/lib/auth';
+import { auth, signOut } from '@/auth';
 import { getDashboardMetrics } from '@/app/lib/dashboard';
 import {
   formatInventoryValue,
@@ -13,19 +13,23 @@ import {
 } from '@/app/lib/dashboard-metrics';
 
 export default async function Home() {
-  const user = await getCurrentUser();
+  const session = await auth();
+  const userId = session?.user?.id;
 
-  if (!user) {
+  if (!userId) {
     redirect('/login');
   }
 
-  const metrics = await getDashboardMetrics(user.id);
+  const user = {
+    id: userId,
+    name: session?.user?.name || 'User',
+  };
+  const metrics = await getDashboardMetrics(userId);
 
   async function handleSignOut() {
     'use server';
 
-    await deleteSession();
-    redirect('/login');
+    await signOut({ redirectTo: '/login' });
   }
 
   const hasBusinessData = metrics.productCount > 0 || metrics.supplierCount > 0;
