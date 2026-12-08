@@ -49,20 +49,30 @@ let executionError;
 async function capture(viewport, name, ready) {
   if (ready) await ready;
   const analysis = await page.evaluate(() => {
+    const colorCanvas = document.createElement("canvas");
+    colorCanvas.width = 1;
+    colorCanvas.height = 1;
+    const colorContext = colorCanvas.getContext("2d", {
+      willReadFrequently: true,
+    });
+    if (!colorContext) throw new Error("Canvas color conversion is unavailable.");
+    const colorCache = new Map();
+
     function parseColor(value) {
-      const match = value.match(/rgba?\(([^)]+)\)/);
-      if (!match) return null;
-      const components = match[1]
-        .split(/[,\s/]+/)
-        .filter(Boolean)
-        .map(Number);
-      if (components.length < 3 || components.some(Number.isNaN)) return null;
-      return {
-        red: components[0],
-        green: components[1],
-        blue: components[2],
-        alpha: components.length > 3 ? components[3] : 1,
-      };
+      if (colorCache.has(value)) return colorCache.get(value);
+      colorContext.clearRect(0, 0, 1, 1);
+      colorContext.fillStyle = "rgba(0, 0, 0, 0)";
+      colorContext.fillStyle = value;
+      colorContext.fillRect(0, 0, 1, 1);
+      const [red, green, blue, alpha] = colorContext.getImageData(
+        0,
+        0,
+        1,
+        1,
+      ).data;
+      const color = { red, green, blue, alpha: alpha / 255 };
+      colorCache.set(value, color);
+      return color;
     }
 
     function composite(foreground, background, opacity = 1) {
@@ -265,7 +275,9 @@ try {
     await capture(
       viewport.name,
       "dashboard-empty",
-      page.getByText("No products yet").waitFor(),
+      page
+        .getByText("There are no saved products or suppliers for this account yet.")
+        .waitFor(),
     );
 
     await go("/products");
@@ -349,7 +361,7 @@ try {
     await capture(
       viewport.name,
       "dashboard-populated",
-      page.getByText("Contrast QA product").waitFor(),
+      page.getByText("Business metrics").waitFor(),
     );
 
     await go("/products");

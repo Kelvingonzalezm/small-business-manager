@@ -41,7 +41,7 @@ export default async function LoginPage({
 
         <form action={loginAction} className="space-y-4">
           {invalidCredentials && (
-            <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+            <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-900">
               Invalid email or password.
             </p>
           )}
