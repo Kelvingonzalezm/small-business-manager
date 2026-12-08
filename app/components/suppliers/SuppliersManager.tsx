@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import StatusMessage from "@/app/components/shared/StatusMessage";
 
 interface Supplier {
     id: string;
@@ -151,11 +152,7 @@ export default function SuppliersManager() {
                     Enter the supplier information below.
                 </p>
 
-                {error && (
-                    <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
-                        {error}
-                    </p>
-                )}
+                {error && <StatusMessage message={error} />}
 
                 <form onSubmit={handleSubmit} className="mt-6 space-y-5">
                     <div>

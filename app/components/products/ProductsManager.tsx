@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
+import StatusMessage from "@/app/components/shared/StatusMessage";
 
 interface Product {
     id: string;
@@ -159,11 +160,7 @@ export default function ProductsManager() {
                     Enter the product information below.
                 </p>
 
-                {error && (
-                    <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
-                        {error}
-                    </p>
-                )}
+                {error && <StatusMessage message={error} />}
 
                 <form onSubmit={handleSubmit} className="mt-6 space-y-5">
                     <div>
