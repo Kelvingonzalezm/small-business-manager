@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCurrentUser } from "@/app/lib/auth";
+import { auth } from "@/auth";
 import {
     createProduct,
     getProducts,
@@ -8,7 +8,8 @@ import { validateProductInput } from "@/app/lib/product-validation";
 
 export async function GET() {
     try {
-        const user = await getCurrentUser();
+        const session = await auth();
+        const user = session?.user;
 
         if (!user) {
             return NextResponse.json(
@@ -32,7 +33,8 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
     try {
-        const user = await getCurrentUser();
+        const session = await auth();
+        const user = session?.user;
 
         if (!user) {
             return NextResponse.json(

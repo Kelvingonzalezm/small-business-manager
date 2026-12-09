@@ -21,7 +21,7 @@ export interface ProductInput {
 }
 
 export async function getProducts(userId: string): Promise<Product[]> {
-    const products = await sql`
+    const products = await sql<Product>`
         SELECT
             id,
             user_id,
@@ -35,14 +35,14 @@ export async function getProducts(userId: string): Promise<Product[]> {
         ORDER BY created_at DESC
     `;
 
-    return products as Product[];
+    return products;
 }
 
 export async function getProductById(
     productId: string,
     userId: string
 ): Promise<Product | null> {
-    const products = await sql`
+    const products = await sql<Product>`
         SELECT
             id,
             user_id,
@@ -64,7 +64,7 @@ export async function createProduct(
     userId: string,
     data: ProductInput
 ): Promise<Product> {
-    const products = await sql`
+    const products = await sql<Product>`
         INSERT INTO products (
             user_id,
             name,
@@ -99,7 +99,7 @@ export async function updateProduct(
     userId: string,
     data: ProductInput
 ): Promise<Product | null> {
-    const products = await sql`
+    const products = await sql<Product>`
         UPDATE products
         SET
             name = ${data.name},
@@ -127,7 +127,7 @@ export async function deleteProduct(
     productId: string,
     userId: string
 ): Promise<boolean> {
-    const products = await sql`
+    const products = await sql<Product>`
         DELETE FROM products
         WHERE id = ${productId}
           AND user_id = ${userId}

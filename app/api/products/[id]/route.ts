@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCurrentUser } from "@/app/lib/auth";
+import { auth } from "@/auth";
 import {
     deleteProduct,
     getProductById,
@@ -16,7 +16,8 @@ export async function GET(
     { params }: RouteContext
 ) {
     try {
-        const user = await getCurrentUser();
+        const session = await auth();
+        const user = session?.user;
 
         if (!user) {
             return NextResponse.json(
@@ -59,7 +60,8 @@ export async function PUT(
     { params }: RouteContext
 ) {
     try {
-        const user = await getCurrentUser();
+        const session = await auth();
+        const user = session?.user;
 
         if (!user) {
             return NextResponse.json(
@@ -130,7 +132,8 @@ export async function DELETE(
     { params }: RouteContext
 ) {
     try {
-        const user = await getCurrentUser();
+        const session = await auth();
+        const user = session?.user;
 
         if (!user) {
             return NextResponse.json(

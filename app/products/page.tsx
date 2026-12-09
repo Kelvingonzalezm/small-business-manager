@@ -5,10 +5,11 @@ import PageContainer from "@/app/components/shared/PageContainer";
 import PageHeading from "@/app/components/shared/PageHeading";
 import SiteFooter from "@/app/components/shared/SiteFooter";
 import SiteHeader from "@/app/components/shared/SiteHeader";
-import { getCurrentUser } from "@/app/lib/auth";
+import { auth } from "@/auth";
 
 export default async function ProductsPage() {
-    const user = await getCurrentUser();
+    const session = await auth();
+    const user = session?.user;
 
     if (!user) {
         redirect("/login");
@@ -23,7 +24,7 @@ export default async function ProductsPage() {
                 >
                     Dashboard
                 </Link>
-                <span className="text-sm text-slate-700">{user.name}</span>
+                <span className="text-sm text-slate-700">{user.name || "User"}</span>
             </SiteHeader>
 
             <PageContainer>
@@ -39,7 +40,7 @@ export default async function ProductsPage() {
             </PageContainer>
 
             <SiteFooter
-                userName={user.name}
+                userName={user.name || "User"}
                 description="Private product catalog"
             />
         </div>

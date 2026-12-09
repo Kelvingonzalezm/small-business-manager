@@ -18,7 +18,7 @@ export interface SupplierInput {
 }
 
 export async function getSuppliers(userId: string): Promise<Supplier[]> {
-    const suppliers = await sql`
+    const suppliers = await sql<Supplier>`
         SELECT
             id,
             user_id,
@@ -30,14 +30,14 @@ export async function getSuppliers(userId: string): Promise<Supplier[]> {
         ORDER BY created_at DESC
     `;
 
-    return suppliers as Supplier[];
+    return suppliers;
 }
 
 export async function getSupplierById(
     supplierId: string,
     userId: string
 ): Promise<Supplier | null> {
-    const suppliers = await sql`
+    const suppliers = await sql<Supplier>`
         SELECT
             id,
             user_id,
@@ -57,7 +57,7 @@ export async function createSupplier(
     userId: string,
     data: SupplierInput
 ): Promise<Supplier> {
-    const suppliers = await sql`
+    const suppliers = await sql<Supplier>`
         INSERT INTO suppliers (
             user_id,
             name,
@@ -86,7 +86,7 @@ export async function updateSupplier(
     userId: string,
     data: SupplierInput
 ): Promise<Supplier | null> {
-    const suppliers = await sql`
+    const suppliers = await sql<Supplier>`
         UPDATE suppliers
         SET
             name = ${data.name},
@@ -110,7 +110,7 @@ export async function deleteSupplier(
     supplierId: string,
     userId: string
 ): Promise<boolean> {
-    const suppliers = await sql`
+    const suppliers = await sql<Supplier>`
         DELETE FROM suppliers
         WHERE id = ${supplierId}
           AND user_id = ${userId}

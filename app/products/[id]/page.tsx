@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getCurrentUser } from "@/app/lib/auth";
+import { auth } from "@/auth";
 import { getProductById } from "@/app/lib/products";
 
 interface ProductDetailPageProps {
@@ -10,7 +10,8 @@ interface ProductDetailPageProps {
 export default async function ProductDetailPage({
     params,
 }: ProductDetailPageProps) {
-    const user = await getCurrentUser();
+    const session = await auth();
+    const user = session?.user;
 
     if (!user) {
         redirect("/login");
